@@ -32,4 +32,7 @@ jobs:
   keep-workflow-alive:
     runs-on: ubuntu-latest
     steps:
-      - uses: gautamkrishnar/keepalive-workflow@v2   # GitHub의 60일 자동 비활성화 방지
+      - name: 워크플로 활성 상태 갱신 (GitHub 60일 자동 비활성화 방지)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
